@@ -126,8 +126,7 @@ window.PROJECTS = [
     tags: ["절차적 미로", "수집", "타임어택"],
     cover: "assets/img/s_title.jpg",
     hero: "assets/img/s_keyart.jpg",
-    video: "",
-    videoNote: "트레일러가 들어갈 자리입니다.",
+    video: "https://youtu.be/2wXxstdCGoU",
     links: {
       github: "https://github.com/baekgangmin/Shroomaze",
       download: "https://baekgangmin.itch.io/shroomaze"
