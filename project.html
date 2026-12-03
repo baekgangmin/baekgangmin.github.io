@@ -70,7 +70,7 @@
     (p.hero ? '<div class="hero"><img src="' + esc(p.hero) + '" alt="' + esc(p.title) + '"><div class="shade"></div></div>' : "") +
     '<main class="wrap"><section class="head"><span class="label">' + esc(p.status) + "</span>" +
     '<h1 class="brush">' + esc(p.title) + '</h1><p class="sub brush">' + esc(p.subtitle || "") + '</p><p class="tagline">' + esc(p.tagline) + "</p>" +
-    '<div class="buttons">' + btn(p.links.download, "빌드 다운로드", true) + btn(p.links.github, "GitHub") + "</div></section>" +
+    '<div class="buttons">' + btn(p.links.download, "빌드 다운로드", true) + (p.links.play ? btn(p.links.play, "전체 플레이 영상") : "") + btn(p.links.github, "GitHub") + "</div></section>" +
     '<div class="layout"><div>' + main + "</div>" + facts + "</div></main>";
 
   document.querySelectorAll(".gallery figure").forEach(f => f.onclick = () => {
