@@ -76,7 +76,7 @@ window.PROJECTS = [
       ]}
     ],
     beforeAfter: [
-      { label: "연못", before: "assets/img/w_before_pond.jpg", after: "assets/img/w_pond.jpg" },
+      { label: "1스테이지 물기둥 공격", before: "assets/img/w_before_pond.jpg", after: "assets/img/w_after_pond.jpg" },
       { label: "주인공", before: "assets/img/w_before_hero.jpg", after: "assets/img/w_after_hero.jpg" },
       { label: "나무", before: "assets/img/w_before_tree.jpg", after: "assets/img/w_after_tree.jpg" },
       { label: "마을 건물", before: "assets/img/w_before_bldg.jpg", after: "assets/img/w_village.jpg" }
