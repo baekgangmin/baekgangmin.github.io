@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>프로젝트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=East+Sea+Dokdo&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo brush" href="index.html" id="logo"></a>
+  <nav><a href="index.html#projects">← 모든 프로젝트</a></nav>
+</div></header>
+
+<div id="app"></div>
+<div class="lightbox" id="lb" onclick="this.classList.remove('on')"><div><img id="lbimg" alt=""><p id="lbcap"></p></div></div>
+<footer><div class="wrap" id="foot"></div></footer>
+
+<script src="projects.js"></script>
+<script>
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const id = new URLSearchParams(location.search).get("id");
+  const p = window.PROJECTS.find(x => x.id === id) || window.PROJECTS[0];
+  document.title = p.title + " · " + window.PROFILE.name;
+  document.getElementById("logo").textContent = window.PROFILE.name;
+  document.getElementById("foot").textContent = "© " + new Date().getFullYear() + " " + window.PROFILE.name;
+
+  // 유튜브 주소면 embed, 아니면 mp4 파일, 비어 있으면 자리만
+  function video(v) {
+    if (!v) return '<div class="video"><div><div class="big brush">플레이 영상 준비 중</div><p>' + esc(p.videoNote || "") + "</p></div></div>";
+    const yt = v.match(/(?:youtu\.be\/|v=)([\w-]{11})/);
+    if (yt) return '<iframe class="video-filled" src="https://www.youtube.com/embed/' + yt[1] + '" allowfullscreen></iframe>';
+    return '<video class="video-filled" src="' + esc(v) + '" controls preload="metadata"></video>';
+  }
+  const btn = (href, text, main) => href
+    ? '<a class="btn' + (main ? " main" : "") + '" href="' + esc(href) + '" target="_blank" rel="noopener">' + text + "</a>"
+    : '<span class="btn off">' + text + " 준비 중</span>";
+  const h = t => '<h2 class="h">' + t + "</h2>";
+  const paras = arr => arr.map(t => "<p>" + esc(t) + "</p>").join("");
+
+  let main = h("트레일러") + video(p.video);
+  main += h("작업 내용") + paras(p.summary || []);
+  if (p.features && p.features.length) main += h("주요 구현") + '<div class="features">' +
+    p.features.map(f => '<div class="feature"><b>' + esc(f.t) + "</b><span>" + esc(f.d) + "</span></div>").join("") + "</div>";
+  (p.sections || []).forEach((s, i) => {
+    main += h(esc(s.h)) + paras(s.body);
+    if (i === 0 && p.beforeAfter && p.beforeAfter.length) main += '<div class="ba">' + p.beforeAfter.map(b =>
+      '<div class="ba-row"><h4>' + esc(b.label) + '</h4><div class="pair">' +
+      '<figure><img src="' + esc(b.before) + '" alt="" loading="lazy"><figcaption>비포 · 실사풍</figcaption></figure>' +
+      '<figure class="after"><img src="' + esc(b.after) + '" alt="" loading="lazy"><figcaption>애프터 · 수묵화풍</figcaption></figure>' +
+      "</div></div>").join("") + "</div>";
+  });
+  if (p.gallery && p.gallery.length) main += h("화면") + '<div class="gallery">' + p.gallery.map(g =>
+    '<figure data-src="' + esc(g.src) + '" data-cap="' + esc(g.cap) + '"><img src="' + esc(g.src) + '" alt="' + esc(g.cap) + '" loading="lazy"><figcaption>' + esc(g.cap) + "</figcaption></figure>").join("") + "</div>";
+  if (p.timeline && p.timeline.length) main += h("개발 기록") + '<ul class="timeline">' +
+    p.timeline.map(t => "<li><b>" + esc(t[0]) + "</b>" + esc(t[1]) + "</li>").join("") + "</ul>";
+
+  const facts = '<dl class="facts">' +
+    "<dt>상태</dt><dd>" + esc(p.status) + "</dd>" +
+    "<dt>기간</dt><dd>" + esc(p.period) + "</dd>" +
+    "<dt>인원</dt><dd>" + esc(p.team) + "</dd>" +
+    "<dt>엔진</dt><dd>" + esc(p.engine) + "</dd>" +
+    "<dt>도구</dt><dd>" + (p.tools || []).map(esc).join(" · ") + "</dd>" +
+    (p.controls ? '<dt>조작</dt><dd class="keys">' + p.controls.map(c => "<kbd>" + esc(c[0]) + "</kbd><span>" + esc(c[1]) + "</span>").join("") + "</dd>" : "") +
+    "</dl>";
+
+  document.getElementById("app").innerHTML =
+    (p.hero ? '<div class="hero"><img src="' + esc(p.hero) + '" alt="' + esc(p.title) + '"><div class="shade"></div></div>' : "") +
+    '<main class="wrap"><section class="head"><span class="label">' + esc(p.status) + "</span>" +
+    '<h1 class="brush">' + esc(p.title) + '</h1><p class="sub brush">' + esc(p.subtitle || "") + '</p><p class="tagline">' + esc(p.tagline) + "</p>" +
+    '<div class="buttons">' + btn(p.links.download, "빌드 다운로드", true) + btn(p.links.github, "GitHub") + "</div></section>" +
+    '<div class="layout"><div>' + main + "</div>" + facts + "</div></main>";
+
+  document.querySelectorAll(".gallery figure").forEach(f => f.onclick = () => {
+    document.getElementById("lbimg").src = f.dataset.src;
+    document.getElementById("lbcap").textContent = f.dataset.cap;
+    document.getElementById("lb").classList.add("on");
+  });
+</script>
+</body>
+</html>
