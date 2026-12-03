@@ -124,13 +124,13 @@ window.PROJECTS = [
     engine: "Unity 6 (URP)",
     tools: ["C#", "Blender", "VARCO 3D", "Claude", "Unity MCP"],
     tags: ["절차적 미로", "수집", "타임어택"],
-    cover: "assets/img/s_hub.jpg",
-    hero: "assets/img/s_hub.jpg",
+    cover: "assets/img/s_title.jpg",
+    hero: "assets/img/s_keyart.jpg",
     video: "",
-    videoNote: "플레이 영상이 들어갈 자리입니다.",
+    videoNote: "트레일러가 들어갈 자리입니다.",
     links: {
       github: "https://github.com/baekgangmin/Shroomaze",
-      download: ""
+      download: "https://baekgangmin.itch.io/shroomaze"
     },
     controls: [["W A S D", "이동"], ["카메라", "캐릭터를 자동으로 따라감"]],
     summary: [
