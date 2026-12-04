@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>프로젝트</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=East+Sea+Dokdo&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=East+Sea+Dokdo&family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="logo brush" href="index.html" id="logo"></a>
+  <a class="logo" href="index.html" id="logo"></a>
   <nav><a href="index.html#projects">← 모든 프로젝트</a></nav>
 </div></header>
 
@@ -24,6 +24,8 @@
   const id = new URLSearchParams(location.search).get("id");
   const p = window.PROJECTS.find(x => x.id === id) || window.PROJECTS[0];
   document.title = p.title + " · " + window.PROFILE.name;
+  if (p.accent) document.documentElement.style.setProperty("--accent", p.accent);   // 이 게임의 색으로 페이지를 칠함
+  const font = p.font || "bold";
   document.getElementById("logo").textContent = window.PROFILE.name;
   document.getElementById("foot").textContent = "© " + new Date().getFullYear() + " " + window.PROFILE.name;
 
@@ -40,10 +42,13 @@
   const h = t => '<h2 class="h">' + t + "</h2>";
   const paras = arr => arr.map(t => "<p>" + esc(t) + "</p>").join("");
 
+  // 탭: 요약 / 만든 것 / 개발 기록 (비어 있는 탭은 숨김)
   let main = h("트레일러") + video(p.video);
   main += h("작업 내용") + paras(p.summary || []);
   if (p.features && p.features.length) main += h("주요 구현") + '<div class="features">' +
-    p.features.map(f => '<div class="feature"><b>' + esc(f.t) + "</b><span>" + esc(f.d) + "</span></div>").join("") + "</div>";
+    p.features.map((f, i) => '<div class="feature"><span class="no">0' + (i + 1) + "</span><b>" + esc(f.t) + "</b><span>" + esc(f.d) + "</span></div>").join("") + "</div>";
+  const tabs = [["요약", main]];
+  main = "";
   (p.sections || []).forEach((s, i) => {
     main += h(esc(s.h)) + paras(s.body);
     if (i === 0 && p.beforeAfter && p.beforeAfter.length) main += '<div class="ba">' + p.beforeAfter.map(b =>
@@ -54,8 +59,11 @@
   });
   if (p.gallery && p.gallery.length) main += h("화면") + '<div class="gallery">' + p.gallery.map(g =>
     '<figure data-src="' + esc(g.src) + '" data-cap="' + esc(g.cap) + '"><img src="' + esc(g.src) + '" alt="' + esc(g.cap) + '" loading="lazy"><figcaption>' + esc(g.cap) + "</figcaption></figure>").join("") + "</div>";
-  if (p.timeline && p.timeline.length) main += h("개발 기록") + '<ul class="timeline">' +
-    p.timeline.map(t => "<li><b>" + esc(t[0]) + "</b>" + esc(t[1]) + "</li>").join("") + "</ul>";
+  if (main) tabs.push(["만든 것", main]);
+  if (p.timeline && p.timeline.length) tabs.push(["개발 기록", h("개발 기록") + '<ul class="timeline">' +
+    p.timeline.map(t => "<li><b>" + esc(t[0]) + "</b>" + esc(t[1]) + "</li>").join("") + "</ul>"]);
+  main = '<div class="tabbar">' + tabs.map((t, i) => '<button data-i="' + i + '"' + (i ? "" : ' class="on"') + ">" + t[0] + "</button>").join("") + "</div>" +
+    tabs.map((t, i) => '<div class="pane' + (i ? "" : " on") + '">' + t[1] + "</div>").join("");
 
   const facts = '<dl class="facts">' +
     "<dt>상태</dt><dd>" + esc(p.status) + "</dd>" +
@@ -69,10 +77,16 @@
   document.getElementById("app").innerHTML =
     (p.hero ? '<div class="hero"><img src="' + esc(p.hero) + '" alt="' + esc(p.title) + '"><div class="shade"></div></div>' : "") +
     '<main class="wrap"><section class="head"><span class="label">' + esc(p.status) + "</span>" +
-    '<h1 class="brush">' + esc(p.title) + '</h1><p class="sub brush">' + esc(p.subtitle || "") + '</p><p class="tagline">' + esc(p.tagline) + "</p>" +
+    '<h1 class="' + font + '">' + esc(p.title) + '</h1><p class="sub ' + (p.font || "") + '">' + esc(p.subtitle || "") + '</p><p class="tagline">' + esc(p.tagline) + "</p>" +
     '<div class="buttons">' + btn(p.links.download, "빌드 다운로드", true) + (p.links.play ? btn(p.links.play, "전체 플레이 영상") : "") + btn(p.links.github, "GitHub") + "</div></section>" +
     '<div class="layout"><div>' + main + "</div>" + facts + "</div></main>";
 
+  document.querySelectorAll(".tabbar button").forEach(b => b.onclick = () => {
+    document.querySelectorAll(".tabbar button, .pane").forEach(x => x.classList.remove("on"));
+    b.classList.add("on");
+    document.querySelectorAll(".pane")[b.dataset.i].classList.add("on");
+    document.querySelector(".tabbar").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
   document.querySelectorAll(".gallery figure").forEach(f => f.onclick = () => {
     document.getElementById("lbimg").src = f.dataset.src;
     document.getElementById("lbcap").textContent = f.dataset.cap;

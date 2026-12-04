@@ -5,59 +5,113 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>백경민 · 게임 포트폴리오</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=East+Sea+Dokdo&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=East+Sea+Dokdo&family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="logo brush" href="index.html" id="logo"></a>
-  <nav><a href="#projects">프로젝트</a><a id="gh" target="_blank" rel="noopener">GitHub</a></nav>
+  <a class="logo" href="index.html" id="logo"></a>
+  <nav><a href="#about">소개</a><a href="#reels">영상</a><a href="#projects">프로젝트</a><a href="#contact" class="hot">연락</a></nav>
 </div></header>
 
-<main class="wrap">
-  <section class="intro">
-    <h1 class="brush" id="name"></h1>
-    <p class="role" id="role"></p>
+<section class="cover" id="cover">
+  <div id="coverbg"></div>
+  <div class="wrap">
+    <p class="kicker">GAME DEVELOPER · UNITY</p>
+    <h1 class="bold fade-in" id="name"></h1>
+    <p class="motto fade-in" id="motto"></p>
     <p class="lead" id="lead"></p>
-    <div class="stroke"></div>
+    <div class="buttons"><a class="btn main" href="#projects">프로젝트 보기</a><a class="btn" id="gh" target="_blank" rel="noopener">GitHub</a><a class="btn" id="itch" target="_blank" rel="noopener">itch.io</a></div>
+  </div>
+  <a class="now" id="now"></a>
+  <a class="scroll-hint" href="#about" aria-label="아래로">↓</a>
+</section>
+
+<main class="wrap">
+  <section id="about" class="reveal">
+    <p class="eyebrow">소개</p>
+    <h2 class="headline" id="headline"></h2>
+    <div class="skills" id="skills"></div>
+    <div class="tags stack" id="stack"></div>
   </section>
 
-  <section id="projects">
-    <h2 class="section-title">대표 프로젝트</h2>
-    <div id="featured"></div>
-    <h2 class="section-title">모든 프로젝트</h2>
+  <section id="reels" class="reveal">
+    <p class="eyebrow">플레이 영상</p>
+    <h2 class="big">PLAY<em>.</em></h2>
+    <div class="reels" id="reelbox"></div>
+  </section>
+
+  <section id="projects" class="reveal">
+    <p class="eyebrow">프로젝트</p>
+    <h2 class="big">PROJECTS<em>.</em></h2>
     <div class="grid" id="grid"></div>
   </section>
 </main>
+
+<section id="contact" class="contact reveal">
+  <p class="eyebrow">끝이 아닙니다</p>
+  <h2>CONTINUE<em>?</em></h2>
+  <p>함께 만들 게임이 있다면 들러 주세요.</p>
+  <div class="buttons center"><a class="btn main" id="gh2" target="_blank" rel="noopener">예 — GitHub</a><a class="btn" id="itch2" target="_blank" rel="noopener">itch.io</a></div>
+</section>
 
 <footer><div class="wrap" id="foot"></div></footer>
 
 <script src="projects.js"></script>
 <script>
   const P = window.PROFILE;
-  document.getElementById("logo").textContent = P.name;
-  document.getElementById("name").textContent = P.name;
-  document.getElementById("role").textContent = P.role;
-  document.getElementById("lead").textContent = P.intro;
-  document.getElementById("gh").href = P.github;
-  document.getElementById("foot").textContent = "© " + new Date().getFullYear() + " " + P.name;
-
+  const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const tags = p => '<div class="tags">' + (p.tags || []).map(t => '<span class="tag">' + esc(t) + "</span>").join("") + "</div>";
+  $("logo").textContent = P.name;
+  $("name").textContent = P.name;
+  $("lead").textContent = P.intro;
+  $("motto").innerHTML = esc(P.motto[0]) + "<em>" + esc(P.motto[1]) + "</em>" + esc(P.motto[2]);
+
+  // 첫 화면 배경: 프로젝트 그림들을 6초마다 번갈아 보여 주고, 오른쪽 아래에 지금 보이는 게임 이름
+  const shown = window.PROJECTS.filter(p => p.hero && !p.comingSoon);
+  $("coverbg").innerHTML = shown.map(p => '<div class="bg" style="background-image:url(\'' + esc(p.hero) + '\')"></div>').join("");
+  const bgs = $("coverbg").children;
+  let cur = 0;
+  const showBg = i => {
+    [...bgs].forEach((b, j) => b.classList.toggle("on", j === i));
+    $("now").innerHTML = "NOW SHOWING<b>" + esc(shown[i].title) + "</b>";
+    $("now").href = "project.html?id=" + encodeURIComponent(shown[i].id);
+  };
+  if (shown.length) { showBg(0); setInterval(() => showBg(cur = (cur + 1) % shown.length), 6000); }
+  ["gh", "gh2"].forEach(i => $(i).href = P.github);
+  ["itch", "itch2"].forEach(i => $(i).href = P.itch);
+  $("foot").textContent = "© " + new Date().getFullYear() + " " + P.name;
+
+  $("headline").innerHTML = esc(P.headline[0]) + "<em>" + esc(P.headline[1]) + "</em>" + esc(P.headline[2]);
+  $("skills").innerHTML = P.skills.map((s, i) =>
+    '<div class="skill"><span class="no">0' + (i + 1) + "</span><h3>" + esc(s.t) + "</h3><ul>" +
+    s.items.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul></div>").join("");
+  $("stack").innerHTML = P.stack.map(t => '<span class="tag">' + esc(t) + "</span>").join("");
+
+  // 유튜브는 썸네일만 먼저 보여 주고, 누르면 그 자리에서 재생 (페이지가 가벼움)
+  const ytId = v => (v.match(/(?:youtu\.be\/|v=)([\w-]{11})/) || [])[1];
+  $("reelbox").innerHTML = P.reels.map((r, i) => {
+    const id = ytId(r.video);
+    return '<div class="reel' + (i === 0 ? " main" : "") + '"><button class="yt" data-id="' + id + '" style="background-image:url(https://i.ytimg.com/vi/' + id + '/hqdefault.jpg)" aria-label="' + esc(r.title) + ' 재생"><span class="play">▶</span></button>' +
+      '<div class="meta"><b>' + esc(r.title) + '</b><span class="len">' + esc(r.len) + "</span><p>" + esc(r.desc) + "</p></div></div>";
+  }).join("");
+  document.querySelectorAll(".yt").forEach(b => b.onclick = () => {
+    b.outerHTML = '<iframe class="yt-frame" src="https://www.youtube.com/embed/' + b.dataset.id + '?autoplay=1" allow="autoplay; fullscreen" allowfullscreen></iframe>';
+  });
+
   const link = p => p.comingSoon ? "" : 'href="project.html?id=' + encodeURIComponent(p.id) + '"';
-
-  const f = window.PROJECTS.find(p => p.featured);
-  if (f) document.getElementById("featured").innerHTML =
-    '<a class="featured" ' + link(f) + '><img src="' + esc(f.cover) + '" alt="' + esc(f.title) + '">' +
-    '<div class="body"><span class="label">' + esc(f.status) + '</span><h2 class="brush">' + esc(f.title) + '</h2>' +
-    '<p class="sub brush">' + esc(f.subtitle) + "</p><p>" + esc(f.tagline) + "</p>" + tags(f) + "</div></a>";
-
-  document.getElementById("grid").innerHTML = window.PROJECTS.map(p =>
-    '<a class="card" ' + link(p) + '><div class="thumb">' +
-    (p.cover ? '<img src="' + esc(p.cover) + '" alt="' + esc(p.title) + '" loading="lazy">' : '<span class="soon brush">준비 중</span>') +
-    '</div><div class="body"><span class="status">' + esc(p.status) + "</span>" +
-    "<h3>" + esc(p.title) + "<small>" + esc(p.subtitle || "") + "</small></h3><p>" + esc(p.tagline) + "</p>" + tags(p) + "</div></a>"
+  $("grid").innerHTML = window.PROJECTS.map((p, i) =>
+    '<a class="card' + (p.comingSoon ? " soon" : "") + '" ' + link(p) + (p.accent ? ' style="--accent:' + esc(p.accent) + '"' : "") + '><div class="thumb">' +
+    (p.cover ? '<img src="' + esc(p.cover) + '" alt="' + esc(p.title) + '" loading="lazy">' : '<span class="soon-text brush">준비 중</span>') +
+    '<span class="no">' + String(i + 1).padStart(2, "0") + '</span><span class="badge">' + esc(p.status.split("·")[0].trim()) + "</span></div>" +
+    '<div class="body"><h3><span class="' + (p.font || "bold") + '">' + esc(p.title) + "</span><small>" + esc(p.subtitle || "") + "</small></h3><p>" + esc(p.tagline) + "</p>" +
+    '<div class="tags">' + (p.tags || []).map(t => '<span class="tag">' + esc(t) + "</span>").join("") + "</div>" +
+    (p.comingSoon ? "" : '<span class="more">자세히 보기 →</span>') + "</div></a>"
   ).join("");
+
+  // 스크롤로 내려오면 살짝 떠오르며 나타남
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 </script>
 </body>
 </html>

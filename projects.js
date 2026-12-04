@@ -4,8 +4,24 @@
 window.PROFILE = {
   name: "백경민",
   role: "게임 개발자 · Unity",
-  intro: "혼자서 기획부터 그림, 소리, 코드까지 한 판을 끝까지 만들어 봅니다. AI 도구를 적극적으로 쓰되, 손맛과 분위기는 직접 다듬습니다.",
-  github: "https://github.com/baekgangmin"
+  intro: "Unity로 액션부터 수집 게임까지 만들어 왔습니다. AI 도구를 적극적으로 쓰되, 손맛과 분위기는 직접 다듬습니다.",
+  github: "https://github.com/baekgangmin",
+  itch: "https://baekgangmin.itch.io",
+  // 첫 화면 한 줄: [앞, 강조(청록), 뒤]. 배경은 프로젝트들의 hero 그림이 차례로 바뀜
+  motto: ["기획부터 그림 · 소리 · 코드까지, ", "한 판을 끝까지", " 만듭니다."],
+  headline: ["플레이어가 ", "직접 느끼는 재미", "를 만듭니다."],
+  skills: [
+    { t: "게임플레이 · 전투", items: ["액션 전투 · 패링 · 회피", "보스 · 몬스터 패턴", "절차적 맵 생성", "수집 · 성장 루프"] },
+    { t: "그래픽 · 이펙트", items: ["커스텀 셰이더 (셀 셰이딩 · 외곽선)", "플립북 · 파티클 이펙트", "그림체 통일 · 아트 방향", "UI 디자인"] },
+    { t: "AI 협업 제작", items: ["VARCO 3D → Blender · AccuRig", "VARCO Sound 효과음 · 음악", "Claude Code · Unity MCP", "자동 플레이 촬영"] },
+    { t: "빌드 · 배포", items: ["용량 최적화 (1.8GB → 326MB)", "텍스처 · 메시 압축", "Git LFS 관리", "itch.io 배포 · 트레일러"] }
+  ],
+  stack: ["Unity 6", "URP", "C#", "Input System", "Blender", "AccuRig", "VARCO 3D", "VARCO Sound", "Claude Code", "Unity MCP", "Git LFS"],
+  // 홈 영상 칸: 첫 번째가 크게
+  reels: [
+    { title: "원귀록 — 트레일러", desc: "궁궐 마을에서 귀의 세계로, 연못의 원귀와 열세 궁녀까지.", video: "https://youtu.be/uhkl6XBqwtI", len: "1분 15초" },
+    { title: "Shroomaze — 트레일러", desc: "매번 새로 생기는 숲속 미로.", video: "https://youtu.be/tsbrh-GNfFA", len: "45초" }
+  ]
 };
 
 window.PROJECTS = [
@@ -23,6 +39,8 @@ window.PROJECTS = [
     tags: ["3인칭 액션", "패링", "수묵화 셰이더", "플립북 이펙트"],
     cover: "assets/img/w_keyart.jpg",
     hero: "assets/img/w_keyart.jpg",
+    accent: "#c8342b",   // 상세 페이지·카드에 쓰는 이 게임의 색
+    font: "brush",       // 제목 글꼴: brush(붓글씨) · round(둥근) · 비우면 굵은 고딕
     video: "https://youtu.be/uhkl6XBqwtI",
     links: {
       github: "https://github.com/baekgangmin/Wongwirok",
@@ -129,6 +147,8 @@ window.PROJECTS = [
     tags: ["절차적 미로", "수집", "타임어택"],
     cover: "assets/img/s_title.jpg",
     hero: "assets/img/s_keyart.jpg",
+    accent: "#8cc152",
+    font: "round",
     video: "https://youtu.be/tsbrh-GNfFA",
     links: {
       github: "https://github.com/baekgangmin/Shroomaze",
@@ -172,6 +192,7 @@ window.PROJECTS = [
     tools: ["C#"],
     tags: ["시뮬레이션", "휴대폰 UI"],
     cover: "",
+    accent: "#f2a33a",
     links: { github: "https://github.com/baekgangmin/RiderGame", download: "" }
   }
 ];
